@@ -225,6 +225,11 @@ Use data source namespaces to set defaults and report overrides. Supported names
 			"piPath": "/path/to/pi/sessions,/archive/pi/sessions"
 		}
 	},
+	"omp": {
+		"defaults": {
+			"ompPath": "/path/to/omp/sessions,/archive/omp/sessions"
+		}
+	},
 	"openclaw": {
 		"defaults": {
 			"openClawPath": "/path/to/openclaw,/archive/openclaw"
@@ -266,6 +271,7 @@ ccusage opencode weekly
 ccusage droid daily
 ccusage codebuff daily
 ccusage pi daily
+ccusage omp daily
 ccusage openclaw daily
 ccusage kilo daily
 ccusage kimi daily

@@ -23,6 +23,7 @@ pub enum Command {
     Codebuff(AgentCommandArgs),
     Hermes(AgentCommandArgs),
     Pi(AgentCommandArgs),
+    Omp(AgentCommandArgs),
     Goose(AgentCommandArgs),
     Kilo(AgentCommandArgs),
     Copilot(AgentCommandArgs),
@@ -121,6 +122,7 @@ pub struct AgentCommandArgs {
     pub shared: SharedArgs,
     pub kind: AgentReportKind,
     pub pi_path: Option<String>,
+    pub omp_path: Option<String>,
     pub open_claw_path: Option<String>,
     pub codex_speed: CodexSpeed,
 }
@@ -245,6 +247,7 @@ pub trait CliConfig {
         &self,
         _codex_speed: &mut CodexSpeed,
         _pi_path: Option<&mut Option<String>>,
+        _omp_path: Option<&mut Option<String>>,
         _open_claw_path: Option<&mut Option<String>>,
     ) {
     }

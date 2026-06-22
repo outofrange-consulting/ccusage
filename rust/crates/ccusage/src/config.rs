@@ -14,8 +14,8 @@ use crate::{
     config_schema::{
         BlocksSpecificOptions, CodexOptions, ConfigCodexSpeed, ConfigCostMode, ConfigCostSource,
         ConfigPricingOverride, ConfigSortOrder, ConfigVisualBurnRate, ConfigWeekDay,
-        DailySpecificOptions, OpenClawOptions, PiOptions, SharedOptions, StatuslineSpecificOptions,
-        WeeklySpecificOptions,
+        DailySpecificOptions, OmpOptions, OpenClawOptions, PiOptions, SharedOptions,
+        StatuslineSpecificOptions, WeeklySpecificOptions,
     },
 };
 
@@ -221,6 +221,7 @@ fn option_takes_value(arg: &str) -> bool {
             | "--project"
             | "--project-aliases"
             | "--pi-path"
+            | "--omp-path"
             | "--speed"
             | "-B"
             | "--visual-burn-rate"
@@ -242,6 +243,7 @@ fn is_agent_command(command: &str) -> bool {
             | "codebuff"
             | "hermes"
             | "pi"
+            | "omp"
             | "goose"
             | "kilo"
             | "qwen"
@@ -357,6 +359,7 @@ pub(crate) fn apply_config_to_statusline_args(args: &mut StatuslineArgs, config:
 pub(crate) fn apply_config_to_agent_args(
     codex_speed: &mut CodexSpeed,
     mut pi_path: Option<&mut Option<String>>,
+    mut omp_path: Option<&mut Option<String>>,
     mut open_claw_path: Option<&mut Option<String>>,
     config: &ConfigContext,
 ) {
@@ -369,6 +372,11 @@ pub(crate) fn apply_config_to_agent_args(
             && let Some(path) = PiOptions::from_map(options).pi_path
         {
             *pi_path = Some(path);
+        }
+        if let Some(omp_path) = omp_path.as_deref_mut()
+            && let Some(path) = OmpOptions::from_map(options).omp_path
+        {
+            *omp_path = Some(path);
         }
         if let Some(open_claw_path) = open_claw_path.as_deref_mut()
             && let Some(path) = OpenClawOptions::from_map(options).open_claw_path
@@ -403,9 +411,10 @@ impl crate::cli::CliConfig for ConfigContext {
         &self,
         codex_speed: &mut CodexSpeed,
         pi_path: Option<&mut Option<String>>,
+        omp_path: Option<&mut Option<String>>,
         open_claw_path: Option<&mut Option<String>>,
     ) {
-        apply_config_to_agent_args(codex_speed, pi_path, open_claw_path, self);
+        apply_config_to_agent_args(codex_speed, pi_path, omp_path, open_claw_path, self);
     }
 }
 
@@ -780,6 +789,7 @@ mod tests {
             &mut speed,
             None,
             None,
+            None,
             &context(
                 json!({
                     "codex": {
@@ -802,6 +812,7 @@ mod tests {
             &mut speed,
             Some(&mut pi_path),
             None,
+            None,
             &context(
                 json!({
                     "pi": {
@@ -819,9 +830,33 @@ mod tests {
         assert_eq!(pi_path.as_deref(), Some("/tmp/pi-sessions"));
 
         let mut speed = CodexSpeed::Auto;
+        let mut omp_path = None;
+        apply_config_to_agent_args(
+            &mut speed,
+            None,
+            Some(&mut omp_path),
+            None,
+            &context(
+                json!({
+                    "omp": {
+                        "defaults": {
+                            "ompPath": "/tmp/omp-sessions"
+                        }
+                    }
+                }),
+                "omp daily",
+                Some("omp"),
+                "daily",
+            ),
+        );
+
+        assert_eq!(omp_path.as_deref(), Some("/tmp/omp-sessions"));
+
+        let mut speed = CodexSpeed::Auto;
         let mut open_claw_path = None;
         apply_config_to_agent_args(
             &mut speed,
+            None,
             None,
             Some(&mut open_claw_path),
             &context(

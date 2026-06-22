@@ -5,6 +5,7 @@
 		"claude_daily_options": ["shared_claude_options", "daily_options"],
 		"claude_session_options": ["shared_claude_options", "session_options"],
 		"claude_weekly_options": ["shared_claude_options", "weekly_options"],
+		"omp_combined_options": ["agent_options", "omp_options"],
 		"openclaw_combined_options": ["agent_options", "openclaw_options"],
 		"pi_combined_options": ["agent_options", "pi_options"]
 	},
@@ -66,6 +67,10 @@
 			{
 				"name": "pi",
 				"description": "Show pi-agent usage commands"
+			},
+			{
+				"name": "omp",
+				"description": "Show omp-agent usage commands"
 			},
 			{
 				"name": "goose",
@@ -469,6 +474,43 @@
 			"description": "Show pi-agent usage grouped by session",
 			"usage": "ccusage pi session <OPTIONS>",
 			"options": "pi_combined_options"
+		},
+		{
+			"path": ["omp"],
+			"description": "Usage reports for omp.",
+			"usage": "ccusage omp <COMMANDS>",
+			"commands": [
+				{
+					"name": "daily",
+					"description": "Show omp-agent usage grouped by date"
+				},
+				{
+					"name": "monthly",
+					"description": "Show omp-agent usage grouped by month"
+				},
+				{
+					"name": "session",
+					"description": "Show omp-agent usage grouped by session"
+				}
+			]
+		},
+		{
+			"path": ["omp", "daily"],
+			"description": "Show omp-agent usage grouped by date",
+			"usage": "ccusage omp daily <OPTIONS>",
+			"options": "omp_combined_options"
+		},
+		{
+			"path": ["omp", "monthly"],
+			"description": "Show omp-agent usage grouped by month",
+			"usage": "ccusage omp monthly <OPTIONS>",
+			"options": "omp_combined_options"
+		},
+		{
+			"path": ["omp", "session"],
+			"description": "Show omp-agent usage grouped by session",
+			"usage": "ccusage omp session <OPTIONS>",
+			"options": "omp_combined_options"
 		},
 		{
 			"path": ["goose"],

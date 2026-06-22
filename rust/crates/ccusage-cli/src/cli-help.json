@@ -235,6 +235,12 @@
 			"description": "Path or comma-separated paths to pi-agent sessions directories"
 		}
 	],
+	"omp_options": [
+		{
+			"flags": "--omp-path <omp-path>",
+			"description": "Path or comma-separated paths to omp-agent sessions directories"
+		}
+	],
 	"openclaw_options": [
 		{
 			"flags": "--open-claw-path <open-claw-path>",

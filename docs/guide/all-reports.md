@@ -25,7 +25,7 @@ ccusage daily --all
 
 ## How Unified Views Work
 
-ccusage detects local usage files from Claude Code, Codex, OpenCode, Amp, Droid, Codebuff, Hermes Agent, pi-agent, Goose, OpenClaw, Kilo, Kimi, Qwen, GitHub Copilot CLI, and Gemini CLI. The same daily, weekly, monthly, and session views can run in two modes:
+ccusage detects local usage files from Claude Code, Codex, OpenCode, Amp, Droid, Codebuff, Hermes Agent, pi-agent, omp-agent, Goose, OpenClaw, Kilo, Kimi, Qwen, GitHub Copilot CLI, and Gemini CLI. The same daily, weekly, monthly, and session views can run in two modes:
 
 | Mode    | Command example        | What it shows                           |
 | ------- | ---------------------- | --------------------------------------- |
@@ -47,6 +47,7 @@ Unified tables include an **Agent** column so you can compare sources in one vie
 | Codebuff     | `codebuff` | `ccusage codebuff daily`  |
 | Hermes Agent | `hermes`   | `ccusage hermes daily`    |
 | pi-agent     | `pi`       | `ccusage pi monthly`      |
+| omp-agent    | `omp`      | `ccusage omp monthly`     |
 | Goose        | `goose`    | `ccusage goose daily`     |
 | OpenClaw     | `openclaw` | `ccusage openclaw daily`  |
 | Kilo         | `kilo`     | `ccusage kilo daily`      |
@@ -67,6 +68,7 @@ ccusage amp monthly --compact
 ccusage droid session
 ccusage codebuff daily
 ccusage pi session --pi-path /path/to/sessions
+ccusage omp session --omp-path /path/to/sessions
 ccusage openclaw daily --open-claw-path /path/to/openclaw
 ccusage kilo session
 ccusage qwen daily

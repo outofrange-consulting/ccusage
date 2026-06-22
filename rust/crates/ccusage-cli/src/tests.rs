@@ -42,6 +42,7 @@ struct TestConfig {
     statusline_refresh_interval: Option<u64>,
     codex_speed: Option<CodexSpeed>,
     pi_path: Option<&'static str>,
+    omp_path: Option<&'static str>,
     open_claw_path: Option<&'static str>,
 }
 
@@ -98,6 +99,7 @@ impl CliConfig for TestConfig {
         &self,
         codex_speed: &mut CodexSpeed,
         pi_path: Option<&mut Option<String>>,
+        omp_path: Option<&mut Option<String>>,
         open_claw_path: Option<&mut Option<String>>,
     ) {
         if let Some(speed) = self.codex_speed {
@@ -105,6 +107,9 @@ impl CliConfig for TestConfig {
         }
         if let (Some(path), Some(pi_path)) = (self.pi_path, pi_path) {
             *pi_path = Some(path.to_string());
+        }
+        if let (Some(path), Some(omp_path)) = (self.omp_path, omp_path) {
+            *omp_path = Some(path.to_string());
         }
         if let (Some(path), Some(open_claw_path)) = (self.open_claw_path, open_claw_path) {
             *open_claw_path = Some(path.to_string());
@@ -195,6 +200,7 @@ fn command_snapshot(command: Option<Command>) -> Value {
         Some(Command::Codebuff(args)) => agent_command_snapshot("codebuff", args),
         Some(Command::Hermes(args)) => agent_command_snapshot("hermes", args),
         Some(Command::Pi(args)) => agent_command_snapshot("pi", args),
+        Some(Command::Omp(args)) => agent_command_snapshot("omp", args),
         Some(Command::Goose(args)) => agent_command_snapshot("goose", args),
         Some(Command::Kilo(args)) => agent_command_snapshot("kilo", args),
         Some(Command::Copilot(args)) => agent_command_snapshot("copilot", args),
@@ -211,6 +217,7 @@ fn agent_command_snapshot(agent: &str, args: AgentCommandArgs) -> Value {
         "shared": shared_snapshot(&args.shared),
         "kind": format!("{:?}", args.kind),
         "piPath": args.pi_path,
+        "ompPath": args.omp_path,
         "openClawPath": args.open_claw_path,
         "codexSpeed": format!("{:?}", args.codex_speed),
     })
@@ -312,6 +319,7 @@ fn applies_schema_documented_config_file_options() {
         statusline_cost_source: Some(CostSource::Both),
         statusline_refresh_interval: Some(3),
         pi_path: Some("/tmp/pi-sessions"),
+        omp_path: Some("/tmp/omp-sessions"),
         open_claw_path: Some("/tmp/openclaw"),
         ..TestConfig::default()
     };
@@ -346,6 +354,12 @@ fn applies_schema_documented_config_file_options() {
     };
     assert_eq!(args.pi_path.as_deref(), Some("/tmp/pi-sessions"));
 
+    let cli = parse_with_config(&["ccusage", "omp", "daily"], &config);
+    let Some(Command::Omp(args)) = cli.command else {
+        panic!("expected omp command");
+    };
+    assert_eq!(args.omp_path.as_deref(), Some("/tmp/omp-sessions"));
+
     let cli = parse_with_config(&["ccusage", "openclaw", "daily"], &config);
     let Some(Command::OpenClaw(args)) = cli.command else {
         panic!("expected openclaw command");
@@ -357,8 +371,8 @@ fn applies_schema_documented_config_file_options() {
 fn root_help_lists_agent_namespaces_without_nested_commands() {
     let help = help_text();
     let agents = [
-        "claude", "codex", "opencode", "amp", "droid", "codebuff", "hermes", "pi", "goose", "kilo",
-        "copilot", "gemini", "kimi", "qwen", "openclaw",
+        "claude", "codex", "opencode", "amp", "droid", "codebuff", "hermes", "pi", "omp", "goose",
+        "kilo", "copilot", "gemini", "kimi", "qwen", "openclaw",
     ];
 
     for agent in agents {
@@ -548,6 +562,16 @@ fn snapshots_representative_cli_parse_shapes() {
                 "session",
                 "--pi-path",
                 "/tmp/pi-sessions",
+            ])),
+        }),
+        json!({
+            "case": "omp session path",
+            "cli": cli_snapshot(parse(&[
+                "ccusage",
+                "omp",
+                "session",
+                "--omp-path",
+                "/tmp/omp-sessions",
             ])),
         }),
         json!({
@@ -878,6 +902,24 @@ fn parses_pi_session_options() {
     assert_eq!(args.kind, AgentReportKind::Session);
     assert!(args.shared.json);
     assert_eq!(args.pi_path.as_deref(), Some("/tmp/pi-sessions"));
+}
+
+#[test]
+fn parses_omp_session_options() {
+    let cli = parse(&[
+        "ccusage",
+        "omp",
+        "session",
+        "--json",
+        "--omp-path",
+        "/tmp/omp-sessions",
+    ]);
+    let Some(Command::Omp(args)) = cli.command else {
+        panic!("expected omp command");
+    };
+    assert_eq!(args.kind, AgentReportKind::Session);
+    assert!(args.shared.json);
+    assert_eq!(args.omp_path.as_deref(), Some("/tmp/omp-sessions"));
 }
 
 #[test]

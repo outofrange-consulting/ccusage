@@ -34,6 +34,8 @@ pub(crate) struct CcusageConfig {
     pub(crate) hermes: Option<HermesConfig>,
     /// pi-agent configuration.
     pub(crate) pi: Option<PiConfig>,
+    /// omp-agent configuration.
+    pub(crate) omp: Option<OmpConfig>,
     /// Goose configuration.
     pub(crate) goose: Option<GooseConfig>,
     /// OpenClaw configuration.
@@ -183,6 +185,21 @@ pub(crate) struct PiCommandsConfig {
     pub(crate) daily: Option<PiOptions>,
     pub(crate) monthly: Option<PiOptions>,
     pub(crate) session: Option<PiOptions>,
+}
+
+#[derive(Debug, Default, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct OmpConfig {
+    pub(crate) defaults: Option<OmpOptions>,
+    pub(crate) commands: Option<OmpCommandsConfig>,
+}
+
+#[derive(Debug, Default, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct OmpCommandsConfig {
+    pub(crate) daily: Option<OmpOptions>,
+    pub(crate) monthly: Option<OmpOptions>,
+    pub(crate) session: Option<OmpOptions>,
 }
 
 #[derive(Debug, Default, Deserialize, JsonSchema)]
@@ -462,6 +479,15 @@ pub(crate) struct PiOptions {
 
 #[derive(Debug, Default, Deserialize, JsonSchema)]
 #[serde(rename_all = "camelCase")]
+pub(crate) struct OmpOptions {
+    #[serde(flatten)]
+    pub(crate) shared: SharedOptions,
+    /// Path or comma-separated paths to omp-agent sessions directories.
+    pub(crate) omp_path: Option<String>,
+}
+
+#[derive(Debug, Default, Deserialize, JsonSchema)]
+#[serde(rename_all = "camelCase")]
 pub(crate) struct OpenClawOptions {
     #[serde(flatten)]
     pub(crate) shared: SharedOptions,
@@ -625,6 +651,15 @@ impl PiOptions {
         Self {
             shared: SharedOptions::from_map(map),
             pi_path: string_option(map, "piPath"),
+        }
+    }
+}
+
+impl OmpOptions {
+    pub(crate) fn from_map(map: &Map<String, Value>) -> Self {
+        Self {
+            shared: SharedOptions::from_map(map),
+            omp_path: string_option(map, "ompPath"),
         }
     }
 }
@@ -1103,8 +1138,8 @@ mod tests {
             "ccusage-config",
             &[
                 "$schema", "amp", "claude", "codebuff", "codex", "commands", "copilot", "defaults",
-                "gemini", "goose", "hermes", "kilo", "kimi", "opencode", "openclaw", "pi", "qwen",
-                "droid",
+                "gemini", "goose", "hermes", "kilo", "kimi", "omp", "opencode", "openclaw", "pi",
+                "qwen", "droid",
             ],
         );
         assert!(

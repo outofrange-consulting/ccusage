@@ -139,6 +139,7 @@ fn main() -> Result<()> {
         Some(Command::Codebuff(args)) => adapter::codebuff::run(args),
         Some(Command::Hermes(args)) => adapter::hermes::run(args),
         Some(Command::Pi(args)) => adapter::pi::run(args),
+        Some(Command::Omp(args)) => adapter::omp::run(args),
         Some(Command::Goose(args)) => adapter::goose::run(args),
         Some(Command::Kilo(args)) => adapter::kilo::run(args),
         Some(Command::Qwen(args)) => adapter::qwen::run(args),
@@ -151,6 +152,7 @@ fn main() -> Result<()> {
                 shared: cli.shared,
                 kind: AgentReportKind::Daily,
                 pi_path: None,
+                omp_path: None,
                 open_claw_path: None,
                 codex_speed: cli::CodexSpeed::Auto,
             };

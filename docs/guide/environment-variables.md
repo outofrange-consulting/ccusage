@@ -16,6 +16,7 @@ ccusage detects supported data source files from conventional locations by defau
 | `CODEBUFF_DATA_DIR`               | Codebuff     | `~/.config/manicode`               |
 | `HERMES_HOME`                     | Hermes Agent | `~/.hermes`                        |
 | `PI_AGENT_DIR`                    | pi-agent     | `~/.pi/agent/sessions`             |
+| `OMP_AGENT_DIR`                   | omp-agent    | `~/.omp/agent/sessions`            |
 | `GOOSE_PATH_ROOT`                 | Goose        | Standard Goose data roots          |
 | `OPENCLAW_DIR`                    | OpenClaw     | `~/.openclaw`                      |
 | `KILO_DATA_DIR`                   | Kilo         | `~/.local/share/kilo`              |
@@ -34,6 +35,7 @@ export DROID_SESSIONS_DIR="/path/to/factory/sessions,/archive/factory/sessions"
 export CODEBUFF_DATA_DIR="/path/to/manicode,/archive/manicode"
 export HERMES_HOME="/path/to/hermes,/archive/hermes"
 export PI_AGENT_DIR="/path/to/pi/sessions,/archive/pi/sessions"
+export OMP_AGENT_DIR="/path/to/omp/sessions,/archive/omp/sessions"
 export GOOSE_PATH_ROOT="/path/to/goose,/archive/goose"
 export OPENCLAW_DIR="/path/to/openclaw,/archive/openclaw"
 export KILO_DATA_DIR="/path/to/kilo,/archive/kilo"

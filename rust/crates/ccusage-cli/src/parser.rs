@@ -221,6 +221,7 @@ fn parse_command(
             Command::Hermes,
         ),
         "pi" => parse_pi_command(parser, shared, config),
+        "omp" => parse_omp_command(parser, shared, config),
         "goose" => parse_basic_agent_command(
             parser,
             shared,
@@ -285,6 +286,7 @@ fn parse_all_command(
         shared,
         kind,
         pi_path: None,
+        omp_path: None,
         open_claw_path: None,
         codex_speed: CodexSpeed::Auto,
     }))
@@ -318,6 +320,7 @@ fn parse_top_level_session_command(
         shared: args.shared,
         kind: AgentReportKind::Session,
         pi_path: None,
+        omp_path: None,
         open_claw_path: None,
         codex_speed: CodexSpeed::Auto,
     }))
@@ -458,7 +461,7 @@ fn parse_codex_command(
 ) -> Result<Command, String> {
     let kind = parse_agent_report_kind(parser, "codex", STANDARD_AGENT_REPORTS)?;
     let mut codex_speed = CodexSpeed::Auto;
-    config.apply_agent_args(&mut codex_speed, None, None);
+    config.apply_agent_args(&mut codex_speed, None, None, None);
     while parser.peek().is_some() {
         if parse_shared_arg_for_command(parser, &mut shared)? {
             continue;
@@ -472,6 +475,7 @@ fn parse_codex_command(
         shared,
         kind,
         pi_path: None,
+        omp_path: None,
         open_claw_path: None,
         codex_speed,
     }))
@@ -485,7 +489,7 @@ fn parse_pi_command(
     let kind = parse_agent_report_kind(parser, "pi", STANDARD_AGENT_REPORTS)?;
     let mut pi_path = None;
     let mut codex_speed = CodexSpeed::Auto;
-    config.apply_agent_args(&mut codex_speed, Some(&mut pi_path), None);
+    config.apply_agent_args(&mut codex_speed, Some(&mut pi_path), None, None);
     while parser.peek().is_some() {
         if parse_shared_arg_for_command(parser, &mut shared)? {
             continue;
@@ -499,6 +503,35 @@ fn parse_pi_command(
         shared,
         kind,
         pi_path,
+        omp_path: None,
+        open_claw_path: None,
+        codex_speed,
+    }))
+}
+
+fn parse_omp_command(
+    parser: &mut ArgParser,
+    mut shared: SharedArgs,
+    config: &dyn CliConfig,
+) -> Result<Command, String> {
+    let kind = parse_agent_report_kind(parser, "omp", STANDARD_AGENT_REPORTS)?;
+    let mut omp_path = None;
+    let mut codex_speed = CodexSpeed::Auto;
+    config.apply_agent_args(&mut codex_speed, None, Some(&mut omp_path), None);
+    while parser.peek().is_some() {
+        if parse_shared_arg_for_command(parser, &mut shared)? {
+            continue;
+        }
+        match parser.next_flag()?.as_str() {
+            "--omp-path" => omp_path = Some(parser.value_for("--omp-path")?),
+            flag => return Err(format!("Unknown omp option '{flag}'")),
+        }
+    }
+    Ok(Command::Omp(AgentCommandArgs {
+        shared,
+        kind,
+        pi_path: None,
+        omp_path,
         open_claw_path: None,
         codex_speed,
     }))
@@ -512,7 +545,7 @@ fn parse_openclaw_command(
     let kind = parse_agent_report_kind(parser, "openclaw", STANDARD_AGENT_REPORTS)?;
     let mut open_claw_path = None;
     let mut codex_speed = CodexSpeed::Auto;
-    config.apply_agent_args(&mut codex_speed, None, Some(&mut open_claw_path));
+    config.apply_agent_args(&mut codex_speed, None, None, Some(&mut open_claw_path));
     while parser.peek().is_some() {
         if parse_shared_arg_for_command(parser, &mut shared)? {
             continue;
@@ -526,6 +559,7 @@ fn parse_openclaw_command(
         shared,
         kind,
         pi_path: None,
+        omp_path: None,
         open_claw_path,
         codex_speed,
     }))
@@ -554,6 +588,7 @@ fn agent_command_args(shared: SharedArgs, kind: AgentReportKind) -> AgentCommand
         shared,
         kind,
         pi_path: None,
+        omp_path: None,
         open_claw_path: None,
         codex_speed: CodexSpeed::Auto,
     }
@@ -624,6 +659,7 @@ fn is_command(arg: &str) -> bool {
             | "codebuff"
             | "hermes"
             | "pi"
+            | "omp"
             | "goose"
             | "openclaw"
             | "kilo"
@@ -781,6 +817,7 @@ fn is_agent_command(command: &str) -> bool {
             | "codebuff"
             | "hermes"
             | "pi"
+            | "omp"
             | "goose"
             | "kilo"
             | "copilot"
@@ -799,7 +836,7 @@ fn agent_report_supported(agent: &str, report: &str) -> bool {
         ),
         "codex" => matches!(report, "daily" | "monthly" | "session"),
         "opencode" => matches!(report, "daily" | "weekly" | "monthly" | "session"),
-        "amp" | "droid" | "codebuff" | "hermes" | "pi" | "goose" | "kilo" | "copilot"
+        "amp" | "droid" | "codebuff" | "hermes" | "pi" | "omp" | "goose" | "kilo" | "copilot"
         | "gemini" | "kimi" | "qwen" | "openclaw" => {
             matches!(report, "daily" | "monthly" | "session")
         }
@@ -817,6 +854,7 @@ fn agent_display_name(agent: &str) -> &'static str {
         "codebuff" => "Codebuff",
         "hermes" => "Hermes",
         "pi" => "pi-agent",
+        "omp" => "omp-agent",
         "goose" => "Goose",
         "kilo" => "Kilo",
         "copilot" => "GitHub Copilot CLI",

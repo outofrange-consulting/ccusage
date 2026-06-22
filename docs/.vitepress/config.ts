@@ -76,6 +76,7 @@ export default defineConfig({
 						{ text: 'Codebuff', link: '/guide/codebuff/' },
 						{ text: 'Hermes Agent', link: '/guide/hermes/' },
 						{ text: 'pi-agent', link: '/guide/pi/' },
+						{ text: 'omp-agent', link: '/guide/omp/' },
 						{ text: 'Goose', link: '/guide/goose/' },
 						{ text: 'Kilo', link: '/guide/kilo/' },
 						{ text: 'Qwen', link: '/guide/qwen/' },

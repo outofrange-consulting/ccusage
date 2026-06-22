@@ -1,5 +1,5 @@
 ---
-source: crates/ccusage/src/cli.rs
+source: crates/ccusage-cli/src/tests.rs
 expression: cases
 ---
 [
@@ -34,6 +34,7 @@ expression: cases
       "command": {
         "codexSpeed": "Auto",
         "kind": "Daily",
+        "ompPath": null,
         "openClawPath": null,
         "piPath": null,
         "shared": {
@@ -180,6 +181,7 @@ expression: cases
       "command": {
         "codexSpeed": "Fast",
         "kind": "Monthly",
+        "ompPath": null,
         "openClawPath": null,
         "piPath": null,
         "shared": {
@@ -230,6 +232,7 @@ expression: cases
       "command": {
         "codexSpeed": "Auto",
         "kind": "Weekly",
+        "ompPath": null,
         "openClawPath": null,
         "piPath": null,
         "shared": {
@@ -280,6 +283,7 @@ expression: cases
       "command": {
         "codexSpeed": "Auto",
         "kind": "Session",
+        "ompPath": null,
         "openClawPath": null,
         "piPath": "/tmp/pi-sessions",
         "shared": {
@@ -325,11 +329,63 @@ expression: cases
     }
   },
   {
+    "case": "omp session path",
+    "cli": {
+      "command": {
+        "codexSpeed": "Auto",
+        "kind": "Session",
+        "ompPath": "/tmp/omp-sessions",
+        "openClawPath": null,
+        "piPath": null,
+        "shared": {
+          "breakdown": false,
+          "color": false,
+          "compact": false,
+          "config": null,
+          "debug": false,
+          "debugSamples": 5,
+          "jq": null,
+          "json": false,
+          "mode": "Auto",
+          "noColor": false,
+          "noOffline": false,
+          "offline": false,
+          "order": "Asc",
+          "since": null,
+          "singleThread": false,
+          "timezone": null,
+          "until": null
+        },
+        "type": "omp"
+      },
+      "shared": {
+        "breakdown": false,
+        "color": false,
+        "compact": false,
+        "config": null,
+        "debug": false,
+        "debugSamples": 5,
+        "jq": null,
+        "json": false,
+        "mode": "Auto",
+        "noColor": false,
+        "noOffline": false,
+        "offline": false,
+        "order": "Asc",
+        "since": null,
+        "singleThread": false,
+        "timezone": null,
+        "until": null
+      }
+    }
+  },
+  {
     "case": "openclaw session path",
     "cli": {
       "command": {
         "codexSpeed": "Auto",
         "kind": "Session",
+        "ompPath": null,
         "openClawPath": "/tmp/openclaw",
         "piPath": null,
         "shared": {

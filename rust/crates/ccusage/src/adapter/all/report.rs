@@ -456,6 +456,7 @@ fn agent_label(agent: &str) -> &str {
         "codebuff" => "Codebuff",
         "hermes" => "Hermes",
         "pi" => "pi-agent",
+        "omp" => "omp-agent",
         "goose" => "Goose",
         "openclaw" => "OpenClaw",
         "kilo" => "Kilo",

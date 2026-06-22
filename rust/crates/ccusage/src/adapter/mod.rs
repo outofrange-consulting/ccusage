@@ -16,6 +16,7 @@ pub(crate) mod hermes;
 pub(crate) mod jsonl;
 pub(crate) mod kilo;
 pub(crate) mod kimi;
+pub(crate) mod omp;
 pub(crate) mod openclaw;
 pub(crate) mod opencode;
 pub(crate) mod pi;
